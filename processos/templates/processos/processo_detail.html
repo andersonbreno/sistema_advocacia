@@ -1,106 +1,26 @@
 {% extends 'base.html' %}
 
-{% load static %}
-
 {% block content %}
-
-<div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <section class="content-header">
-        <div class="container-fluid">
-            <div class="row mb-2">
-                <div class="col-sm-6">
-                    <h1>Detalhe do Processo</h1>
-                </div>
-                <div class="col-sm-6">
-                    <!-- <ol class="breadcrumb float-sm-right">
-                        <li class="breadcrumb-item"><a href="{% url 'pages:index' %}">Início</a></li>
-                        <li class="breadcrumb-item"><a href="{% url 'processos:list' %}">Processos</a></li>
-                        <li class="breadcrumb-item active">Detalhe do Processo</li>
-                    </ol> -->
-                </div>
-            </div>
-        </div><!-- /.container-fluid -->
-    </section>
-
-    <!-- Main content -->
-    <section class="content">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-lg-8">
-                    <!-- Basic Card Example -->
-                    <div class="card shadow mb-4">
-                        <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-                            <h6 class="m-0 font-weight-bold text-primary">Informações do Processo</h6>
-                            {% comment %} <div>
-                                <a href="{% url 'processos:update' processo.pk %}"
-                                    class="btn btn-warning btn-circle btn-sm" title="Editar">
-                                    <i class="fas fa-edit"></i>
-                                </a>
-                            </div> {% endcomment %}
-                        </div>
-                        <div class="card-body">
-                            <div class="mb-3">
-                                <label class="form-label">Número do Processo:</label>
-                                <p>{{ processo.numero_processo }}</p>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label">Descrição:</label>
-                                <p>{{ processo.descricao_processo }}</p>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label">Cliente:</label>
-                                <p>{{ processo.cliente }}</p>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label">Advogado:</label>
-                                <p>{{ processo.advogado }}</p>
-                            </div>
-                            <!-- Adicione mais campos conforme necessário -->
-                        </div>
-                    </div>
-
-                    <!-- Related Processes Card -->
-                    <div class="card shadow mb-4">
-                        <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary">Processos Relacionados</h6>
-                        </div>
-                        <div class="card-body">
-                            {% if processos_relacionados %}
-                            <ul class="list-group">
-                                {% for processo_relacionado in processos_relacionados %}
-                                <li class="list-group-item">
-                                    Processo nº: {{ processo_relacionado.numero_processo }} - {{ processo_relacionado.descricao }}
-                                    <!-- Adicione outros detalhes que você deseja mostrar -->
-                                </li>
-                                {% endfor %}
-                            </ul>
-                            {% else %}
-                            <p>Não há processos relacionados.</p>
-                            {% endif %}
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Optional: Include a sidebar with additional information -->
-                <div class="col-lg-4">
-                    <!-- Status Card -->
-                    <!-- ... -->
-
-                    <!-- Recent Activities -->
-                    <!-- ... -->
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- /.content -->
+<div class="mx-auto max-w-5xl">
+  <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div><p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">Processos</p><h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">{{ processo.numero_processo|default:"Processo" }}</h1></div>
+    <div class="flex gap-2"><a href="{% url 'processos:list' %}" class="button button-muted">Voltar</a><a href="{% url 'processos:update' processo.pk %}" class="button button-primary">Editar</a></div>
+  </div>
+  <section class="card-surface">
+    <div class="border-b border-slate-200 px-6 py-4"><h2 class="font-semibold text-slate-900">Informações do processo</h2></div>
+    <dl class="grid gap-x-8 gap-y-5 p-6 sm:grid-cols-2">
+      <div><dt class="text-sm text-slate-500">Número</dt><dd class="mt-1 font-medium text-slate-900">{{ processo.numero_processo|default:"—" }}</dd></div>
+      <div><dt class="text-sm text-slate-500">Cliente</dt><dd class="mt-1 font-medium text-slate-900">{{ processo.cliente|default:"—" }}</dd></div>
+      <div><dt class="text-sm text-slate-500">Advogado responsável</dt><dd class="mt-1 font-medium text-slate-900">{{ processo.advogado }}</dd></div>
+      <div><dt class="text-sm text-slate-500">Fase</dt><dd class="mt-1 font-medium text-slate-900">{{ processo.get_fase_processo_display }}</dd></div>
+      <div><dt class="text-sm text-slate-500">Grupo</dt><dd class="mt-1 font-medium text-slate-900">{{ processo.get_grupo_display }}</dd></div>
+      <div><dt class="text-sm text-slate-500">Status</dt><dd class="mt-1 font-medium text-slate-900">{{ processo.get_processo_status_display }}</dd></div>
+      <div class="sm:col-span-2"><dt class="text-sm text-slate-500">Descrição</dt><dd class="mt-1 whitespace-pre-line text-slate-800">{{ processo.descricao_processo|default:"—" }}</dd></div>
+    </dl>
+  </section>
+  <section class="card-surface mt-6">
+    <div class="border-b border-slate-200 px-6 py-4"><h2 class="font-semibold text-slate-900">Outros processos do cliente</h2></div>
+    <ul class="divide-y divide-slate-100">{% for relacionado in processos_relacionados %}{% if relacionado.pk != processo.pk %}<li class="px-6 py-4"><a class="font-medium text-indigo-600 hover:text-indigo-800" href="{% url 'processos:detail' relacionado.pk %}">{{ relacionado.numero_processo|default:"Processo sem número" }}</a></li>{% endif %}{% empty %}<li class="px-6 py-6 text-sm text-slate-500">Não há processos relacionados.</li>{% endfor %}</ul>
+  </section>
 </div>
-
-<!-- Botão de Voltar -->
-<!-- <div style="position: fixed; bottom: 20px; right: 20px;">
-    <a href="{% url 'processos:list' %}" class="btn btn-secondary" title="Voltar">
-        <i class="fas fa-arrow-left"></i> Voltar
-    </a>
-</div> -->
-
 {% endblock %}

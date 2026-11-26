@@ -1,72 +1,26 @@
 {% extends 'base.html' %}
-{% load static %}
 
 {% block content %}
-<div class="content-wrapper">
-    <section class="content">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="card">
-                    <div class="card-body">
-                        <form method="post">
-                            {% csrf_token %}
-                            <div class="col-md-15">
-                                <div class="mb-3 row">
-                                    <!-- Campo oculto para armazenar o Número do Processo -->
-                                            {{form.processo}}                                            
-                                    <div class="col-md-8">
-                                        <label for="{{form.responsaveis.id_for_label}}" class="form-label"> Responsável:</label>
-                                            {{form.responsaveis}}                                            
-                                    </div>                                       
-                                    <div class="col-md-4">
-                                        <label for="{{form.data.id_for_label}}" class="form-label"> Data:</label>
-                                            {{form.data}}                                            
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label for="{{form.hora.id_for_label}}" class="form-label"> Horário:</label>
-                                            {{form.hora}}                                            
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label for="{{form.tarefa.id_for_label}}" class="form-label"> Tarefa:</label>
-                                            {{form.tarefa}}                                            
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label for="{{form.prazo_fatal.id_for_label}}" class="form-label"> Prazo Fatal:</label>
-                                            {{form.prazo_fatal}}                                            
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label for="{{form.local.id_for_label}}" class="form-label"> Local:</label>
-                                            {{form.local}}                                            
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label for="{{form.prioridade_tarefa.id_for_label}}" class="form-label"> Importante:</label>
-                                            {{form.prioridade_tarefa}}
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label for="{{form.status.id_for_label}}" class="form-label"> Status:</label>
-                                            {{form.status}}                                            
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label for="{{form.descricao_tarefa.id_for_label}}" class="form-label"> Descrição:</label>
-                                            {{form.descricao_tarefa}}                                            
-                                    </div>                                        
-                                </div>
-                            </div>
-                            <!-- Botões para avançar ou voltar -->
-                            <div class="mt-4 d-flex justify-content-between">
-                                <a href="{% url 'tarefas:list' %}" class="btn btn-secondary">Cancelar</a>
-                                
-                                {% if not object.status == "Concluída" %}
-                                    <button type="submit" class="btn btn-primary">
-                                        {% if object %}Salvar Alterações{% else %}Criar Tarefa{% endif %}
-                                    </button>
-                                {% endif %}
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
+<div class="mx-auto max-w-4xl">
+  <div class="mb-6"><p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">Tarefas</p><h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">{% if object %}Editar tarefa{% else %}Nova tarefa{% endif %}</h1></div>
+  <section class="card-surface">
+    <form method="post">
+      {% csrf_token %}
+      <div class="grid gap-5 p-6 sm:grid-cols-2">
+        {% for field in form %}
+        <div class="{% if field.name == 'descricao_tarefa' %}sm:col-span-2{% endif %}">
+          <label for="{{ field.id_for_label }}" class="field-label">{{ field.label }}{% if field.field.required %}<span class="text-rose-600"> *</span>{% endif %}</label>
+          {{ field }}
+          {% for error in field.errors %}<p class="mt-1 text-sm text-rose-700">{{ error }}</p>{% endfor %}
         </div>
-    </section>
+        {% endfor %}
+      </div>
+      {% if form.non_field_errors %}<div class="px-6 pb-4 text-sm text-rose-700">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="flex justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4">
+        <a href="{% url 'tarefas:list' %}" class="button button-muted">Cancelar</a>
+        {% if not object.status == "Concluída" %}<button type="submit" class="button button-primary">{% if object %}Salvar alterações{% else %}Criar tarefa{% endif %}</button>{% endif %}
+      </div>
+    </form>
+  </section>
 </div>
 {% endblock %}

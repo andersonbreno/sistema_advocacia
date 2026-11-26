@@ -1,125 +1,19 @@
 {% extends 'base.html' %}
 
-{% load static %}
-
 {% block content %}
-
-<div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <section class="content-header">
-        <div class="container-fluid">
-            <div class="row mb-2">
-                <div class="col-sm-6">
-                    <h1>Detalhe do Processo</h1>
-                </div>
-                <!-- <div class="col-sm-6">
-                    <ol class="breadcrumb float-sm-right">
-                        <li class="breadcrumb-item"><a href="">Início</a></li>
-                        <li class="breadcrumb-item"><a href="">Processos</a></li>
-                        <li class="breadcrumb-item active">Detalhe do Processo</li>
-                    </ol>
-                </div> -->
-            </div>
-        </div><!-- /.container-fluid -->
-    </section>
-
-    <!-- Main content -->
-    <section class="content">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-lg-8">
-                    <!-- Informações do Cliente -->
-                    <div class="card shadow mb-4">
-                        <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-                            <h6 class="m-0 font-weight-bold text-primary">Informações do Processo</h6>
-                            <div>
-                                <a href="#"
-                                   class="btn btn-warning btn-circle btn-sm" title="Editar">
-                                    <i class="fas fa-edit"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="mb-3">
-                                <label class="form-label">Nome:</label>
-                                <p>{{ object.nome }}</p>
-                            </div>                                                        
-                            <div class="mb-3">
-                                {% if processos %}
-                                <label class="form-label">Parceiro:</label>
-                                    {% for processo in processos %}
-                                    <p>{{ processo.parceiro }}</p>
-                                    {% endfor %}
-                                {% else %}
-                                    <p>Não há parceiro relacionado ao processo.</p>
-                                {% endif %}
-                            </div>                            
-                        </div>
-                    </div>
-
-                    <!-- Processos Relacionados -->
-                    <div class="card shadow mb-4">
-                        <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary">Processos Relacionados</h6>
-                        </div>
-                        <div class="card-body">
-                            {% if processos %}
-                            <ul class="list-group">
-                                {% for processo in processos %}
-                                <li class="list-group-item">
-                                    Processo nº: {{ processo.numero_processo }}<br>
-                                    Descrição:   {{ processo.descricao_processo }}
-                                </li>
-                                {% endfor %}
-                            </ul>
-                            {% else %}
-                            <p>Não há processos relacionados.</p>
-                            {% endif %}
-                        </div>
-                    </div>
-
-                    <!-- Tarefas Relacionadas -->
-                    <div class="card shadow mb-4">
-                        <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary">Tarefas Relacionadas</h6>
-                        </div>
-                        <div class="card-body">
-                            {% if tarefas %}
-                            <ul class="list-group">
-                                {% for tarefa in tarefas %}
-                                <li class="list-group-item">
-                                    Tarefa: {{ tarefa.tarefa }}<br>
-                                    Status: {{ tarefa.get_status_display }}
-                                </li>
-                                {% endfor %}
-                            </ul>
-                            {% else %}
-                            <p>Não há tarefas relacionadas.</p>
-                            {% endif %}
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Optional: Include a sidebar with additional information -->
-                <div class="col-lg-4">
-                    <!-- Status Card -->
-                    <!-- ... -->
-
-                    <!-- Recent Activities -->
-                    <!-- ... -->
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- /.content -->
+<div class="mx-auto max-w-5xl">
+  <div class="mb-6 flex items-end justify-between"><div><p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">Cadastros</p><h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">{{ object.nome }}</h1></div><a href="{% url 'cadastro:list' %}" class="button button-muted">Voltar</a></div>
+  <section class="card-surface">
+    <div class="border-b border-slate-200 px-6 py-4"><h2 class="font-semibold text-slate-900">Informações do cliente</h2></div>
+    <dl class="grid gap-5 p-6 sm:grid-cols-2"><div><dt class="text-sm text-slate-500">Nome</dt><dd class="mt-1 font-medium text-slate-900">{{ object.nome }}</dd></div><div><dt class="text-sm text-slate-500">CPF</dt><dd class="mt-1 font-medium text-slate-900">{{ object.cpf }}</dd></div><div><dt class="text-sm text-slate-500">E-mail</dt><dd class="mt-1 font-medium text-slate-900">{{ object.email|default:"—" }}</dd></div><div><dt class="text-sm text-slate-500">Telefone</dt><dd class="mt-1 font-medium text-slate-900">{{ object.telefone|default:"—" }}</dd></div></dl>
+  </section>
+  <section class="card-surface mt-6">
+    <div class="border-b border-slate-200 px-6 py-4"><h2 class="font-semibold text-slate-900">Processos</h2></div>
+    <ul class="divide-y divide-slate-100">{% for processo in processos %}<li class="px-6 py-4"><p class="font-medium text-slate-900">{{ processo.numero_processo|default:"Processo sem número" }}</p><p class="mt-1 text-sm text-slate-500">{{ processo.get_fase_processo_display }} · {{ processo.get_grupo_display }}</p></li>{% empty %}<li class="px-6 py-6 text-sm text-slate-500">Nenhum processo relacionado.</li>{% endfor %}</ul>
+  </section>
+  <section class="card-surface mt-6">
+    <div class="border-b border-slate-200 px-6 py-4"><h2 class="font-semibold text-slate-900">Tarefas</h2></div>
+    <ul class="divide-y divide-slate-100">{% for tarefa in tarefas %}<li class="flex justify-between gap-4 px-6 py-4"><span class="font-medium text-slate-900">{{ tarefa.tarefa }}</span><span class="text-sm text-slate-500">{{ tarefa.get_status_display }} · {{ tarefa.prazo_fatal|date:"d/m/Y" }}</span></li>{% empty %}<li class="px-6 py-6 text-sm text-slate-500">Nenhuma tarefa relacionada.</li>{% endfor %}</ul>
+  </section>
 </div>
-
-<!-- Botão de Voltar -->
-<div style="position: fixed; bottom: 20px; right: 20px;">
-    <a href="{% url 'cadastro:list' %}" class="btn btn-secondary" title="Voltar">
-        <i class="fas fa-arrow-left"></i> Voltar
-    </a>
-</div>
-
 {% endblock %}

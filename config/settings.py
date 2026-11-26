@@ -43,8 +43,6 @@ ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["*"])
 # Application definition
 
 INSTALLED_APPS = [
-    "adminlte3",
-    "adminlte3_theme",
     "cadastro",
     "clientes",
     "cpf_field",

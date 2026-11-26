@@ -1,55 +1,16 @@
 {% extends 'base.html' %}
 
-{% load static %}
-
 {% block content %}
-
-<div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <section class="content-header">
-        <div class="container-fluid">
-            <div class="row mb-2">
-                <div class="col-sm-6">
-                    <h1>Confirmação de Deleção</h1>
-                </div>
-                <div class="col-sm-6">
-                    <ol class="breadcrumb float-sm-right">
-                        <!-- <li class="breadcrumb-item"><a href="">Início</a></li>
-                        <li class="breadcrumb-item"><a href="">Clientes</a></li>
-                        <li class="breadcrumb-item active">Deletar Cliente</li> -->
-                    </ol>
-                </div>
-            </div>
-        </div><!-- /.container-fluid -->
-    </section>
-
-    <!-- Main content -->
-    <section class="content">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-md-12">
-                    <!-- General form elements -->
-                    <div class="card card-danger">
-                        <div class="card-header">
-                            <h3 class="card-title">Deletar Cliente</h3>
-                        </div>
-                        <div class="card-body">
-                            <p>Tem certeza de que deseja deletar o cliente "{{ cliente.nome }}"?</p>
-                        </div>
-                        <!-- form start -->
-                        <form method="post">
-                            {% csrf_token %}
-                            <!-- <div class="card-footer">
-                                <button type="submit" class="btn btn-danger">Deletar</button>
-                                <a href="" class="btn btn-secondary">Cancelar</a>
-                            </div> -->
-                        </form>
-                    </div>
-                    <!-- /.card -->
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- /.content -->
+<div class="mx-auto max-w-xl">
+  <section class="card-surface p-6 sm:p-8">
+    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-xl text-rose-700" aria-hidden="true">!</div>
+    <h1 class="text-2xl font-bold text-slate-900">Excluir cliente</h1>
+    <p class="mt-3 text-slate-600">Tem certeza de que deseja excluir <strong>{{ cliente.nome }}</strong>? Esta ação não pode ser desfeita.</p>
+    <form method="post" class="mt-6 flex justify-end gap-3">
+      {% csrf_token %}
+      <a href="{% url 'clientes:list' %}" class="button button-muted">Cancelar</a>
+      <button type="submit" class="button button-danger">Excluir cliente</button>
+    </form>
+  </section>
 </div>
 {% endblock %}

@@ -1,4 +1,8 @@
-<h1>Gráficos</h1>
-<div>
-    {{ chart|safe }}
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mx-auto max-w-7xl">
+  <div class="mb-6"><p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">Relatórios</p><h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">Gráficos</h1></div>
+  <section class="card-surface overflow-x-auto p-6">{{ chart|safe }}</section>
 </div>
+{% endblock %}

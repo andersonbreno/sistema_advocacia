@@ -1,39 +1,14 @@
 {% extends 'base.html' %}
-{% load static %}
 
 {% block content %}
-<div class="content-wrapper">
-  <div class="content-header">
-    <div class="container-fluid">
-      <div class="row mb-2">
-        <div class="col-sm-6">
-          <h1 class="m-0">Gerar Gráficos</h1>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="content">
-    <div class="container-fluid">
-      <form method="post" id="graficoForm">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit" class="btn btn-success">Gerar Gráfico</button>
-      </form>
-      <!--
-      {% if plot_div %}
-      <h3>Gráfico Gerado:</h3>
-      <div id="plotly-div">
-        {{ grafico|safe }}
-      </div>
-      {% endif %}-->
-    </div>
-  </div>
+<div class="mx-auto max-w-3xl">
+  <div class="mb-6"><p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">Relatórios</p><h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">Gerar gráficos</h1></div>
+  <section class="card-surface p-6">
+    <form method="post" id="graficoForm" class="space-y-5">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="button button-primary">Gerar gráfico</button>
+    </form>
+  </section>
 </div>
-
-{% block extra_script %}
-{{ block.super }}
-<!-- Plotly -->
-<!--<script src="https://cdn.plot.ly/-latest.min.js"></script>-->
-{% endblock %}
 {% endblock %}

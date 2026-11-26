@@ -1,93 +1,31 @@
 {% extends 'base.html' %}
 
-{% load static %}
-
 {% block content %}
-<!-- Content Wrapper. Contains page content -->
-<div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <section class="content-header">
-        <div class="container-fluid">
-            <div class="row mb-2">
-                <div class="col-sm-6">
-                    <h1>Novo Contato</h1>
-                </div>
-                <div class="col-sm-6">
-                    <!-- <ol class="breadcrumb float-sm-right">
-                        <li class="breadcrumb-item"><a href="">Início</a></li>
-                        <li class="breadcrumb-item"><a href="">Clientes</a></li>
-                        <li class="breadcrumb-item active">Novo Cliente</li>
-                    </ol> -->
-                </div>
-            </div>
-        </div><!-- /.container-fluid -->
-    </section>
-
-    <!-- Main content -->
-    <section class="content">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-md-12">
-                    <!-- General form elements -->
-                    <div class="card card-primary">
-                        <div class="card-header">
-                            <h3 class="card-title">Cadastro</h3>
-                        </div>
-                        <!-- form start -->
-                        <form method="post" enctype="multipart/form-data">
-                            {% csrf_token %}
-                            <div class="card-body">
-                                {% for field in form %}
-                                <div class="form-group">
-                                    {% if field.field.widget.input_type == 'checkbox' %}
-                                    <div class="icheck-primary d-inline">
-                                        {{ field }}
-                                        <label for="{{ field.id_for_label }}" class="{% if field.field.required %}required-field{% endif %}">{{ field.label }}</label>
-                                    </div>
-                                    {% else %}
-                                    <label for="{{ field.id_for_label }}" class="{% if field.field.required %}required-field{% endif %}">{{ field.label }}</label>
-                                    {{ field }}
-                                    {% endif %}
-                                    {% if field.errors %}
-                                    <div class="alert alert-danger">{{ field.errors }}</div>
-                                    {% endif %}
-                                </div>
-                                {% endfor %}
-
-                            </div>
-                            <!-- /.card-body -->
-
-                            <div class="card-footer">
-                                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Salvar</button>
-                            </div>
-                        </form>
-                    </div>
-                    <!-- /.card -->
-                </div>
-            </div>
+<div class="mx-auto max-w-4xl">
+  <div class="mb-6">
+    <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">Clientes</p>
+    <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">{% if object %}Editar cliente{% else %}Novo contato{% endif %}</h1>
+    <p class="mt-2 text-slate-500">Preencha as informações cadastrais do cliente.</p>
+  </div>
+  <section class="card-surface">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="grid gap-5 p-6 sm:grid-cols-2">
+        {% for field in form %}
+        <div class="{% if field.name == 'descricao' or field.name == 'justificativa' %}sm:col-span-2{% endif %}">
+          <label for="{{ field.id_for_label }}" class="field-label">{{ field.label }}{% if field.field.required %}<span class="text-rose-600"> *</span>{% endif %}</label>
+          {{ field }}
+          {% if field.help_text %}<p class="mt-1 text-xs text-slate-500">{{ field.help_text }}</p>{% endif %}
+          {% for error in field.errors %}<p class="mt-1 text-sm text-rose-700">{{ error }}</p>{% endfor %}
         </div>
-    </section>
-    <!-- /.content -->
+        {% endfor %}
+      </div>
+      {% if form.non_field_errors %}<div class="px-6 pb-4 text-sm text-rose-700">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="flex justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4">
+        <a href="{% url 'clientes:list' %}" class="button button-muted">Cancelar</a>
+        <button type="submit" class="button button-primary">Salvar cliente</button>
+      </div>
+    </form>
+  </section>
 </div>
-<!-- /.content-wrapper -->
-
-<div style="position: fixed; bottom: 20px; right: 20px;">
-    <!-- <a href="" class="btn btn-secondary" title="Voltar">
-        <i class="fas fa-arrow-left"></i> Voltar
-    </a> -->
-</div>
-
-{% endblock %}
-
-
-{% block extra_style %}
-{{ block.super }}
-<link rel="stylesheet" href="{% static 'css/style.css' %}">
-
-{% endblock %}
-
-
-{% block extra_script %}
-{{ block.super }}
-<script src="{% static 'js/custom_mask.js' %}"></script>
 {% endblock %}

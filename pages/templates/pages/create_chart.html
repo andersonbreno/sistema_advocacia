@@ -1,39 +1,43 @@
-<h1>Create Chart</h1>
-<form method="post">
-    {% csrf_token %}
-    {{ form.management_form }}
-    <div id="formset-container">
-        {% for form in form.forms %}
-            <div class="form-row">
-                {{ form.as_p }}
-            </div>
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mx-auto max-w-3xl">
+  <div class="mb-6"><p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">Relatórios</p><h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">Criar gráfico</h1></div>
+  <section class="card-surface p-6">
+    <form method="post" class="space-y-5">
+      {% csrf_token %}
+      {{ form.management_form }}
+      <div id="formset-container" class="space-y-4">
+        {% for item_form in form.forms %}
+        <div class="grid gap-4 rounded-lg border border-slate-200 p-4 sm:grid-cols-2">{{ item_form.as_p }}</div>
         {% endfor %}
-    </div>
-    <button type="button" id="add-form">Add another pair</button>
-    <button type="button" id="remove-form">Remove last pair</button>
-    <button type="submit">Create</button>
-</form>
-
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button type="button" id="add-form" class="button button-muted">Adicionar linha</button>
+        <button type="button" id="remove-form" class="button button-muted">Remover última linha</button>
+        <button type="submit" class="button button-primary">Gerar gráfico</button>
+      </div>
+    </form>
+  </section>
+</div>
 <script>
-    document.getElementById('add-form').addEventListener('click', function() {
-        const formContainer = document.getElementById('formset-container');
-        const totalForms = document.getElementById('id_form-TOTAL_FORMS');
-        const newForm = formContainer.children[0].cloneNode(true);
-        const formRegex = RegExp(`form-(\\d){1}-`, 'g');
-        
-        newForm.innerHTML = newForm.innerHTML.replace(formRegex, `form-${totalForms.value}-`);
-        formContainer.appendChild(newForm);
-        
-        totalForms.value = parseInt(totalForms.value) + 1;
-    });
-
-    document.getElementById('remove-form').addEventListener('click', function() {
-        const formContainer = document.getElementById('formset-container');
-        const totalForms = document.getElementById('id_form-TOTAL_FORMS');
-        
-        if (formContainer.children.length > 1) {
-            formContainer.removeChild(formContainer.lastChild);
-            totalForms.value = parseInt(totalForms.value) - 1;
-        }
-    });
+  document.getElementById('add-form').addEventListener('click', () => {
+    const formContainer = document.getElementById('formset-container');
+    const totalForms = document.getElementById('id_form-TOTAL_FORMS');
+    const newForm = formContainer.firstElementChild.cloneNode(true);
+    const index = Number(totalForms.value);
+    newForm.innerHTML = newForm.innerHTML.replace(/form-(\d+)-/g, `form-${index}-`);
+    newForm.querySelectorAll('input').forEach((input) => { input.value = ''; });
+    formContainer.appendChild(newForm);
+    totalForms.value = String(index + 1);
+  });
+  document.getElementById('remove-form').addEventListener('click', () => {
+    const formContainer = document.getElementById('formset-container');
+    const totalForms = document.getElementById('id_form-TOTAL_FORMS');
+    if (formContainer.children.length > 1) {
+      formContainer.lastElementChild.remove();
+      totalForms.value = String(Number(totalForms.value) - 1);
+    }
+  });
 </script>
+{% endblock %}

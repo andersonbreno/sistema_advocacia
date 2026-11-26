@@ -1,57 +1,21 @@
 {% extends 'base.html' %}
 
-{% load static %}
-
 {% block title %}Detalhes da Tarefa{% endblock %}
-{% block header %}Detalhes da Tarefa{% endblock %}
 {% block content %}
-<div class="content-wrapper">
-    <div >
-    {% comment %} <!-- Content Header (Page header) -->
-    <section class="content-header">
-        <div class="container-fluid">
-            <div class="row mb-2">
-                <div class="col-sm-6">
-                    <h1>Confirmação de Deleção</h1>
-                </div>
-                <div class="col-sm-6">
-                    <ol class="breadcrumb float-sm-right">
-                        <li class="breadcrumb-item"><a href="{% url 'pages:index' %}">Início</a></li>
-                        <li class="breadcrumb-item"><a href="{% url 'processos:list' %}">Processos</a></li>
-                        <li class="breadcrumb-item active">Deletar Processo</li>
-                    </ol>
-                </div>
-            </div>
-        </div><!-- /.container-fluid -->
-    </section> {% endcomment %}
-    <!-- Main content -->
-    <section class="content">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-md-12">
-                    <!-- General form elements -->
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">{{ tarefa.processo }}</h3>
-                        </div>
-                        <div class="card-body">
-                            <p><strong>Responsáveis:</strong> {{ tarefa.responsaveis}}</p>
-                            <p><strong>Descrição:</strong> {{ tarefa.descricao_tarefa }}</p>
-                            <p><strong>Data:</strong> {{ tarefa.data }}</p>
-                            <p><strong>Prazo Fatal:</strong> {{ tarefa.prazo_fatal }}</p>
-                            <p><strong>Local:</strong> {{ tarefa.local }}</p>
-                        </div>
-                        <div class="card-footer">
-                            <a href="{% url 'tarefas:update' tarefa.pk %}" class="btn btn-warning btn-sm">Editar</a>
-                            <a href="{% url 'tarefas:list' %}" class="btn btn-secondary btn-sm">Voltar</a>
-                        </div>
-                    </div>
-                    <!-- /.card -->
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- /.content -->
-</div>
+<div class="mx-auto max-w-3xl">
+  <div class="mb-6 flex items-end justify-between"><div><p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">Tarefas</p><h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">Detalhes da tarefa</h1></div><a href="{% url 'tarefas:list' %}" class="button button-muted">Voltar</a></div>
+  <section class="card-surface">
+    <div class="border-b border-slate-200 px-6 py-4"><h2 class="font-semibold text-slate-900">{{ tarefa.processo|default:"Tarefa sem processo" }}</h2></div>
+    <dl class="grid gap-5 p-6 sm:grid-cols-2">
+      <div><dt class="text-sm text-slate-500">Responsável</dt><dd class="mt-1 font-medium text-slate-900">{{ tarefa.responsaveis|default:"—" }}</dd></div>
+      <div><dt class="text-sm text-slate-500">Tarefa</dt><dd class="mt-1 font-medium text-slate-900">{{ tarefa.tarefa }}</dd></div>
+      <div><dt class="text-sm text-slate-500">Data</dt><dd class="mt-1 font-medium text-slate-900">{{ tarefa.data|date:"d/m/Y" }}</dd></div>
+      <div><dt class="text-sm text-slate-500">Prazo fatal</dt><dd class="mt-1 font-medium text-slate-900">{{ tarefa.prazo_fatal|date:"d/m/Y" }}</dd></div>
+      <div><dt class="text-sm text-slate-500">Status</dt><dd class="mt-1 font-medium text-slate-900">{{ tarefa.get_status_display }}</dd></div>
+      <div><dt class="text-sm text-slate-500">Local</dt><dd class="mt-1 font-medium text-slate-900">{{ tarefa.local|default:"—" }}</dd></div>
+      <div class="sm:col-span-2"><dt class="text-sm text-slate-500">Descrição</dt><dd class="mt-1 whitespace-pre-line text-slate-800">{{ tarefa.descricao_tarefa|default:"—" }}</dd></div>
+    </dl>
+    <div class="flex justify-end border-t border-slate-200 bg-slate-50 px-6 py-4"><a href="{% url 'tarefas:update' tarefa.pk %}" class="button button-primary">Editar tarefa</a></div>
+  </section>
 </div>
 {% endblock %}

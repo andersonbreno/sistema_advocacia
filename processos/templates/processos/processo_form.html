@@ -1,108 +1,28 @@
 {% extends 'base.html' %}
-
-{% load static %}
 {% load custom_filters %}
 
 {% block content %}
-<!-- Content Wrapper. Contains page content -->
-<div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <section class="content-header">
-        <div class="container-fluid">
-            <div class="row mb-2">
-                <div class="col-sm-6">
-                    <h1>Novo Processo</h1>
-                </div>
-                <div class="col-sm-6">
-                    <!-- <ol class="breadcrumb float-sm-right">
-                        <li class="breadcrumb-item"><a href="{% url 'pages:index' %}">Início</a></li>
-                        <li class="breadcrumb-item"><a href="{% url 'processos:list' %}">Processos</a></li>
-                        <li class="breadcrumb-item active">Novo Processo</li>
-                    </ol> -->
-                </div>
-            </div>
-        </div><!-- /.container-fluid -->
-    </section>
-
-    <!-- Main content -->
-    <section class="content">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-md-12">
-                    <!-- General form elements -->
-                    <div class="card card-primary">
-                        <div class="card-header">
-                            <h3 class="card-title">Cadastro de Processo</h3>
-                        </div>
-                        <!-- form start -->
-                        <form method="post" enctype="multipart/form-data">
-                            {% csrf_token %}
-                            <div class="card-body">
-                                {% for field in form %}
-                                    <div class="form-group">
-                                        {% if field.name == 'cliente' %}
-                                            <label for="{{ field.id_for_label }}" class="{% if field.field.required %}required-field{% endif %}">
-                                                {{ field.label }}
-                                                {% if field.field.required %}
-                                                    <span class="text-danger">*</span> <!-- Asterisco vermelho para o campo cliente -->
-                                                {% endif %}
-                                            </label>
-                                            <input type="text" value="{% if field.value %}{{ field.value }}{% else %}{{ '' }}{% endif %}" class="form-control" disabled>
-                                        {% elif field.field.widget.input_type == 'checkbox' %}
-                                            <div class="form-check">
-                                                {{ field|add_class:"form-check-input" }}
-                                                <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
-                                            </div>
-                                        {% elif field.name == 'parceiro' or field.name == 'advogado' %}
-                                            <label for="{{ field.id_for_label }}" class="{% if field.field.required %}required-field{% endif %}">
-                                                {{ field.label }}
-                                                {% if field.field.required or field.name == 'advogado' %}
-                                                    <span class="text-danger">*</span> <!-- Asterisco vermelho para os campos específicos -->
-                                                {% endif %}
-                                            </label>
-                                            {{ field|add_class:"form-control select2" }}
-                                        {% else %}
-                                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-                                            {{ field|add_class:"form-control" }}
-                                        {% endif %}
-                                        {% if field.errors %}
-                                            <div class="alert alert-danger">{{ field.errors }}</div>
-                                        {% endif %}
-                                    </div>
-                                {% endfor %}
-                            </div>
-                            <!-- /.card-body -->
-
-                            <div class="card-footer">
-                                <button type="submit" class="btn btn-primary">Salvar</button>
-                            </div>
-                        </form>
-                    </div>
-                    <!-- /.card -->
-                </div>
-            </div>
+<div class="mx-auto max-w-4xl">
+  <div class="mb-6"><p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">Processos</p><h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">Editar processo</h1></div>
+  <section class="card-surface">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="grid gap-5 p-6 sm:grid-cols-2">
+        {% for field in form %}
+        <div class="{% if field.name == 'descricao_processo' %}sm:col-span-2{% endif %}">
+          <label for="{{ field.id_for_label }}" class="field-label">{{ field.label }}{% if field.field.required %}<span class="text-rose-600"> *</span>{% endif %}</label>
+          {% if field.name == 'cliente' %}
+            {{ field|add_class:"form-control" }}
+          {% else %}
+            {{ field|add_class:"form-control" }}
+          {% endif %}
+          {% for error in field.errors %}<p class="mt-1 text-sm text-rose-700">{{ error }}</p>{% endfor %}
         </div>
-    </section>
-    <!-- /.content -->
+        {% endfor %}
+      </div>
+      {% if form.non_field_errors %}<div class="px-6 pb-4 text-sm text-rose-700">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="flex justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4"><a href="{% url 'processos:list' %}" class="button button-muted">Cancelar</a><button type="submit" class="button button-primary">Salvar processo</button></div>
+    </form>
+  </section>
 </div>
-<!-- /.content-wrapper -->
-
-<div style="position: fixed; bottom: 20px; right: 20px;">
-    <!-- <a href="{% url 'processos:list' %}" class="btn btn-secondary" title="Voltar">
-        <i class="fas fa-arrow-left"></i> Voltar
-    </a> -->
-</div>
-
-{% endblock %}
-
-{% block extra_script %}
-{{ block.super }}
-<script src="{% static 'js/custom_mask.js' %}"></script>
-<script>
-    $(document).ready(function() {
-        $('.select2').select2({
-            theme: 'bootstrap4'
-        });
-    });
-</script>
 {% endblock %}

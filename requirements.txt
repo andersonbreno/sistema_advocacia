@@ -14,8 +14,6 @@ charset-normalizer==3.4.2
     # via requests
 click==8.2.1
     # via pip-tools
-crispy-bootstrap5==0.7
-    # via -r requirements.in
 defusedxml==0.7.1
     # via odfpy
 diff-match-patch==20241021
@@ -23,10 +21,7 @@ diff-match-patch==20241021
 django==5.0.14
     # via
     #   -r requirements.in
-    #   crispy-bootstrap5
-    #   django-adminlte-3
     #   django-autocomplete-light
-    #   django-crispy-forms
     #   django-debug-toolbar
     #   django-import-export
     #   django-redis
@@ -34,14 +29,10 @@ django==5.0.14
     #   django-watchman
 django-admin-extra-buttons==1.5.8
     # via -r requirements.in
-django-adminlte-3==0.1.6
-    # via -r requirements.in
 django-autocomplete-light==3.9.9
     # via -r requirements.in
 django-cpf==0.1.0
     # via -r requirements.in
-django-crispy-forms==2.4
-    # via crispy-bootstrap5
 django-debug-toolbar==4.4.6
     # via -r requirements.in
 django-environ==0.11.2

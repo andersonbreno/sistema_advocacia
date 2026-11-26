@@ -1,102 +1,12 @@
 {% extends 'base.html' %}
 
-{% load static %}
-
 {% block content %}
-
-<div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <section class="content-header">
-        <div class="container-fluid">
-            <div class="row mb-2">
-                <div class="col-sm-6">
-                    <h1>Detalhe do Cliente</h1>
-                </div>
-                <div class="col-sm-6">
-                    <ol class="breadcrumb float-sm-right">
-                        <li class="breadcrumb-item"><a href="">Início</a></li>
-                        <li class="breadcrumb-item"><a href="">Parceiros</a></li>
-                        <li class="breadcrumb-item active">Detalhe do Parceiro</li>
-                    </ol>
-                </div>
-            </div>
-        </div><!-- /.container-fluid -->
-    </section>
-
-    <!-- Main content -->
-    <section class="content">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-lg-8">
-                    <!-- Basic Card Example -->
-                    <div class="card shadow mb-4">
-                        <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-                            <h6 class="m-0 font-weight-bold text-primary">Informações do Parceiro</h6>
-                            <div>
-                                <a href=""
-                                    class="btn btn-warning btn-circle btn-sm" title="Editar">
-                                    <i class="fas fa-edit"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="mb-3">
-                                <label class="form-label">Nome:</label>
-                                <p>{{ parceiro.parceiro }}</p>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label">CPF:</label>
-                                <p>{{ parceiro.email_parceiro }}</p>
-                            </div>
-                            <!-- Adicione mais campos conforme necessário -->
-                        </div>
-                    </div>
-
-                    <!-- Contact Information Card -->
-                    <!-- ... -->
-                    {% comment %}
-                    <!-- Related Processes Card -->
-                    <!--<div class="card shadow mb-4">
-                        <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary">Processos Relacionados</h6>
-                        </div>
-                        <div class="card-body">
-                            {% if processos_relacionados %}
-                            <ul class="list-group">
-                                {% for processo_relacionado in processos_relacionados %}
-                                <li class="list-group-item">
-                                    Processo nº: {{ processo_relacionado.numero_processo }} - {{ processo_relacionado.descricao }}
-                                    /*Adicione outros detalhes que você deseja mostrar*/
-                                </li>
-                                {% endfor %}
-                            </ul>
-                            {% else %}
-                            <p>Não há processos relacionados.</p>
-                            {% endif %}
-                        </div>
-                    </div>-->
-                    {% endcomment %}
-                </div>
-
-                <!-- Optional: Include a sidebar with additional information -->
-                <div class="col-lg-4">
-                    <!-- Status Card -->
-                    <!-- ... -->
-
-                    <!-- Recent Activities -->
-                    <!-- ... -->
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- /.content -->
+<div class="mx-auto max-w-3xl">
+  <div class="mb-6 flex items-end justify-between"><div><p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">Parceiros</p><h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">Detalhes do parceiro</h1></div><a href="{% url 'parceiros:list' %}" class="button button-muted">Voltar</a></div>
+  <section class="card-surface">
+    <div class="border-b border-slate-200 px-6 py-4"><h2 class="font-semibold text-slate-900">Informações do parceiro</h2></div>
+    <dl class="grid gap-5 p-6 sm:grid-cols-2"><div><dt class="text-sm text-slate-500">Nome</dt><dd class="mt-1 font-medium text-slate-900">{{ parceiro.parceiro }}</dd></div><div><dt class="text-sm text-slate-500">E-mail</dt><dd class="mt-1 font-medium text-slate-900">{{ parceiro.email_parceiro|default:"—" }}</dd></div></dl>
+    <div class="flex justify-end border-t border-slate-200 bg-slate-50 px-6 py-4"><a href="{% url 'parceiros:update' parceiro.pk %}" class="button button-primary">Editar parceiro</a></div>
+  </section>
 </div>
-
-<!-- Botão de Voltar -->
-<div style="position: fixed; bottom: 20px; right: 20px;">
-    <a href="" class="btn btn-secondary" title="Voltar">
-        <i class="fas fa-arrow-left"></i> Voltar
-    </a>
-</div>
-
 {% endblock %}
